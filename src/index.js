@@ -1,7 +1,7 @@
 /**
  * GR0UT — Bot d'activation des réserves de clan (Cloudflare Worker).
  *
- * Multi-clans : on choisit d'abord le clan (GR0UT / GR0VT...), puis la réserve,
+ * Multi-clans : on choisit d'abord le clan (GR0UT / GR0VT / GR0WT), puis la réserve,
  * puis le niveau. Chaque clan a son propre compte WG (donc son propre token).
  *
  * Trois rôles :
@@ -14,8 +14,8 @@
  * Secrets attendus (wrangler secret put ...):
  *   WG_APP_ID, DISCORD_PUBLIC_KEY, DISCORD_TOKEN, DISCORD_APP_ID,
  *   OFFICER_ROLE_IDS, LOGIN_SECRET
- *   CLANS  = JSON [{"key":"GR0UT","clan_id":"500165786"},{"key":"GR0VT","clan_id":"500135793"}]
- *           (si absent -> valeurs par défaut GR0UT + GR0VT ci-dessous ;
+ *   CLANS  = JSON [{"key":"GR0UT","clan_id":"500165786"},{"key":"GR0VT","clan_id":"500135793"}, ...]
+ *           (si absent -> valeurs par défaut GR0UT + GR0VT + GR0WT ci-dessous ;
  *            CLAN_ID reste accepté comme clan_id du clan primaire)
  * Binding KV : TOKENS. Var : WG_REGION (eu|na|asia).
  */
@@ -48,6 +48,7 @@ function getClans(env) {
   return [
     { key: "GR0UT", clan_id: env.CLAN_ID || "500165786" },
     { key: "GR0VT", clan_id: "500135793" },
+    { key: "GR0WT", clan_id: "500152818" },
   ];
 }
 const findClan = (env, key) => getClans(env).find((c) => c.key === key) || null;

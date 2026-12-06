@@ -72,11 +72,12 @@ Ouvre dans ton navigateur, **un lien par clan** (le paramètre `clan` est obliga
 ```
 https://…workers.dev/auth/login?key=<LOGIN_SECRET>&clan=GR0UT
 https://…workers.dev/auth/login?key=<LOGIN_SECRET>&clan=GR0VT
+https://…workers.dev/auth/login?key=<LOGIN_SECRET>&clan=GR0WT
 ```
 → connexion WG avec le compte membre du clan concerné → le token est stocké **par
 clan**. Chaque compte doit avoir le droit d'activer les réserves de son clan.
 
-> Clans par défaut : **GR0UT** (`500165786`) et **GR0VT** (`500135793`). Pour en
+> Clans par défaut : **GR0UT** (`500165786`), **GR0VT** (`500135793`) et **GR0WT** (`500152818`). Pour en
 > changer, définis le secret/var `CLANS` (JSON) :
 > `[{"key":"GR0UT","clan_id":"500165786"},{"key":"GR0VT","clan_id":"500135793"}]`.
 
